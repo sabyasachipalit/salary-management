@@ -6,8 +6,16 @@
 # Read more: https://github.com/cyu/rack-cors
 
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
+	default_origins = [
+		%r{\Ahttp://localhost:3000\z},
+		%r{\Ahttp://127\.0\.0\.1:3000\z}
+	]
+
+	configured_origins = ENV.fetch("FRONTEND_ORIGINS", "").split(",").map(&:strip).reject(&:empty?)
+	allowed_origins = (configured_origins + default_origins).uniq
+
 	allow do
-		origins ENV.fetch("FRONTEND_ORIGIN", "http://localhost:3000")
+		origins(*allowed_origins)
 
 		resource "*",
 			headers: :any,
