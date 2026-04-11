@@ -125,6 +125,7 @@ The response includes:
 - Generates 10,000 employees deterministically from [db/seeds/first_names.txt](db/seeds/first_names.txt) and [db/seeds/last_names.txt](db/seeds/last_names.txt)
 - Uses batched `insert_all!` for speed
 - Clears and rebuilds employee data on each seed run so engineers can rerun it safely
+- Keeps common country, status, department, and recency access paths indexed so the roster and salary insights remain responsive on the seeded dataset
 
 ## Frontend
 
