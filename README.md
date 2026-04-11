@@ -144,3 +144,4 @@ The response includes:
 - [docs/architecture-diagram.md](docs/architecture-diagram.md): system overview and component interaction diagram
 - [docs/assessment-handoff.md](docs/assessment-handoff.md): requirement mapping, testing coverage, AI usage notes, and demo script
 - [docs/deployment-readiness.md](docs/deployment-readiness.md): local production-style run path, deployment gaps, and readiness checklist
+- [docs/final-submission-checklist.md](docs/final-submission-checklist.md): final send-off checklist for the assessment package

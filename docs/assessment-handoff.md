@@ -95,4 +95,5 @@ Use this sequence for a live walkthrough or recorded demo:
 - [docs/backend-notes.md](docs/backend-notes.md)
 - [docs/architecture-diagram.md](docs/architecture-diagram.md)
 - [docs/deployment-readiness.md](docs/deployment-readiness.md)
+- [docs/final-submission-checklist.md](docs/final-submission-checklist.md)
 - [README.md](README.md)
