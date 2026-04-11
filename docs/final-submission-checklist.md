@@ -16,6 +16,7 @@ Use this checklist right before sending the assessment.
 - Incremental commits are present and readable
 - README explains setup, run, test, and reviewer quick start
 - Assessment artifacts are committed:
+  - [docs/ai-usage-notes.md](docs/ai-usage-notes.md)
   - [docs/backend-notes.md](docs/backend-notes.md)
   - [docs/architecture-diagram.md](docs/architecture-diagram.md)
   - [docs/assessment-handoff.md](docs/assessment-handoff.md)

@@ -92,6 +92,7 @@ Use this sequence for a live walkthrough or recorded demo:
 
 ## Reviewer-facing artifacts
 
+- [docs/ai-usage-notes.md](docs/ai-usage-notes.md)
 - [docs/backend-notes.md](docs/backend-notes.md)
 - [docs/architecture-diagram.md](docs/architecture-diagram.md)
 - [docs/deployment-readiness.md](docs/deployment-readiness.md)
