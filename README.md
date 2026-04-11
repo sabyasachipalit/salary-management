@@ -22,7 +22,7 @@ bin/rails server -p 3001
 Frontend app on port 3000:
 
 ```bash
-cp apps/web/.env.example apps/web/.env.local
+cp frontend/.env.example frontend/.env.local
 yarn web:dev
 ```
 
@@ -38,7 +38,7 @@ yarn web:e2e
 Playwright one-time setup:
 
 ```bash
-cd apps/web
+cd frontend
 ./node_modules/.bin/playwright install chromium
 sudo apt-get install libasound2t64
 ```
@@ -46,7 +46,7 @@ sudo apt-get install libasound2t64
 ## Monorepo layout
 
 - `app`, `config`, `db`, `lib`, `spec`: Rails API backend
-- `apps/web`: Next.js frontend app
+- `frontend`: Next.js frontend app
 - `docs`: design and architecture notes
 
 ## API endpoints
@@ -94,7 +94,7 @@ The response includes:
 
 ## Frontend
 
-- Built with Next.js 14 and Mantine in [apps/web](apps/web)
+- Built with Next.js 14 and Mantine in [frontend](frontend)
 - Uses `NEXT_PUBLIC_API_BASE_URL` to connect to the Rails API
 - Supports employee create, list, update, delete, filtering, and salary insights from the same dashboard
 
