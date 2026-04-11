@@ -31,6 +31,7 @@ yarn web:dev
 ```bash
 bundle exec rspec
 yarn web:lint
+yarn web:test
 ```
 
 ## Monorepo layout
