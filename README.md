@@ -26,6 +26,40 @@ cp frontend/.env.example frontend/.env.local
 yarn web:dev
 ```
 
+Containerized full stack:
+
+```bash
+docker compose up --build
+docker compose run --rm api bundle exec rails db:seed
+```
+
+## Reviewer Quick Start
+
+Use this flow if you want to evaluate the project quickly from a fresh checkout:
+
+```bash
+bundle install
+yarn install
+docker compose up --build
+docker compose run --rm api bundle exec rails db:seed
+```
+
+Then open `http://localhost:3000` and walk through:
+
+1. Search the employee roster by name, email, or employee code.
+2. Change country and inspect the salary insight cards.
+3. Add a new employee.
+4. Edit the same employee.
+5. Delete the employee.
+
+Validation commands:
+
+```bash
+bundle exec rspec
+yarn web:lint
+yarn web:test
+```
+
 ## Test
 
 ```bash
@@ -101,3 +135,12 @@ The response includes:
 ## Notes
 
 - Architecture and trade-off notes are documented in [docs/backend-notes.md](docs/backend-notes.md)
+- Assessment handoff notes are documented in [docs/assessment-handoff.md](docs/assessment-handoff.md)
+- Deployment and readiness notes are documented in [docs/deployment-readiness.md](docs/deployment-readiness.md)
+
+## Assessment artifacts
+
+- [docs/backend-notes.md](docs/backend-notes.md): product framing, architecture, and design decisions
+- [docs/architecture-diagram.md](docs/architecture-diagram.md): system overview and component interaction diagram
+- [docs/assessment-handoff.md](docs/assessment-handoff.md): requirement mapping, testing coverage, AI usage notes, and demo script
+- [docs/deployment-readiness.md](docs/deployment-readiness.md): local production-style run path, deployment gaps, and readiness checklist
