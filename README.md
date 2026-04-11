@@ -140,6 +140,7 @@ The response includes:
 
 ## Assessment artifacts
 
+- [docs/ai-usage-notes.md](docs/ai-usage-notes.md): how AI tools were used, validated, and corrected during implementation
 - [docs/backend-notes.md](docs/backend-notes.md): product framing, architecture, and design decisions
 - [docs/architecture-diagram.md](docs/architecture-diagram.md): system overview and component interaction diagram
 - [docs/assessment-handoff.md](docs/assessment-handoff.md): requirement mapping, testing coverage, AI usage notes, and demo script
