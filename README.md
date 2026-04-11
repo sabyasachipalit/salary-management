@@ -32,6 +32,15 @@ yarn web:dev
 bundle exec rspec
 yarn web:lint
 yarn web:test
+yarn web:e2e
+```
+
+Playwright one-time setup:
+
+```bash
+cd apps/web
+./node_modules/.bin/playwright install chromium
+sudo apt-get install libasound2t64
 ```
 
 ## Monorepo layout

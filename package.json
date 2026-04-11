@@ -10,6 +10,7 @@
     "web:build": "yarn workspace salary-management-web build",
     "web:start": "yarn workspace salary-management-web start",
     "web:lint": "yarn workspace salary-management-web lint",
-    "web:test": "yarn workspace salary-management-web test"
+    "web:test": "yarn workspace salary-management-web test",
+    "web:e2e": "yarn workspace salary-management-web e2e"
   }
 }

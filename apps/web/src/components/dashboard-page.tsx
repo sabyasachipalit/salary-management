@@ -391,10 +391,20 @@ export function DashboardPage() {
                           <Table.Td>{formatDate(employee.hired_on)}</Table.Td>
                           <Table.Td>
                             <Group gap={6} justify="flex-end">
-                              <ActionIcon variant="subtle" color="gray" onClick={() => openEditModal(employee)}>
+                              <ActionIcon
+                                variant="subtle"
+                                color="gray"
+                                aria-label={`Edit ${employee.full_name}`}
+                                onClick={() => openEditModal(employee)}
+                              >
                                 <IconEdit size={16} />
                               </ActionIcon>
-                              <ActionIcon variant="subtle" color="red" onClick={() => void handleDelete(employee)}>
+                              <ActionIcon
+                                variant="subtle"
+                                color="red"
+                                aria-label={`Delete ${employee.full_name}`}
+                                onClick={() => void handleDelete(employee)}
+                              >
                                 <IconTrash size={16} />
                               </ActionIcon>
                             </Group>

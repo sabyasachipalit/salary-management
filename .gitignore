@@ -35,6 +35,8 @@
 /apps/*/out
 /apps/*/.turbo
 /apps/*/*.tsbuildinfo
+/apps/*/playwright-report
+/apps/*/test-results
 
 # Ignore key files for decrypting credentials and more.
 /config/*.key
