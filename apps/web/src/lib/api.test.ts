@@ -36,16 +36,14 @@ describe("api client", () => {
 
     const result = await fetchCountries();
 
-    expect(fetch).toHaveBeenCalledWith(
-      "http://localhost:3001/api/v1/reference_data/countries",
-      expect.objectContaining({
-        cache: "no-store",
-        headers: expect.objectContaining({
-          Accept: "application/json",
-          "Content-Type": "application/json"
-        })
-      })
-    );
+    expect(fetch).toHaveBeenCalledTimes(1);
+    const [requestedUrl, requestInit] = vi.mocked(fetch).mock.calls[0]!;
+
+    expect(requestedUrl).toBe("http://localhost:3001/api/v1/reference_data/countries");
+    expect(requestInit?.cache).toBe("no-store");
+    expect(requestInit?.headers).toBeInstanceOf(Headers);
+    expect((requestInit?.headers as Headers).get("Accept")).toBe("application/json");
+    expect((requestInit?.headers as Headers).get("Content-Type")).toBeNull();
     expect(result[0]?.code).toBe("US");
   });
 

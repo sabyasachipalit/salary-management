@@ -120,19 +120,25 @@ export function DashboardPage() {
       return;
     }
 
+    const abortController = new AbortController();
+
     async function refreshData() {
       setIsLoading(true);
 
       try {
         const [employeeResponse, insightsResponse] = await Promise.all([
-          fetchEmployees(filters),
-          fetchSalaryInsights(filters.country_code, filters.job_title || undefined)
+          fetchEmployees(filters, abortController.signal),
+          fetchSalaryInsights(filters.country_code, filters.job_title || undefined, abortController.signal)
         ]);
 
         setEmployees(employeeResponse.data);
         setMeta(employeeResponse.meta);
         setInsights(insightsResponse);
       } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return;
+        }
+
         notifications.show({
           color: "red",
           title: "Dashboard refresh failed",
@@ -144,6 +150,10 @@ export function DashboardPage() {
     }
 
     void refreshData();
+
+    return () => {
+      abortController.abort();
+    };
   }, [countries.length, filters]);
 
   function openCreateModal() {
