@@ -10,7 +10,7 @@
 ## Monorepo shape
 
 - Rails API remains at the repository root to preserve the existing app structure.
-- Next.js frontend lives under `apps/web` and is managed through a root Yarn workspace.
+- Next.js frontend lives under `frontend` and is managed through a root Yarn workspace.
 - The frontend talks to Rails over HTTP using `NEXT_PUBLIC_API_BASE_URL`.
 
 ## API surface

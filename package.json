@@ -3,14 +3,14 @@
   "private": true,
   "packageManager": "yarn@1.22.22",
   "workspaces": [
-    "apps/*"
+    "frontend"
   ],
   "scripts": {
-    "web:dev": "cd apps/web && yarn dev",
-    "web:build": "cd apps/web && yarn build",
-    "web:start": "cd apps/web && yarn start",
-    "web:lint": "cd apps/web && yarn lint",
-    "web:test": "cd apps/web && yarn test",
-    "web:e2e": "cd apps/web && yarn e2e"
+    "web:dev": "cd frontend && yarn dev",
+    "web:build": "cd frontend && yarn build",
+    "web:start": "cd frontend && yarn start",
+    "web:lint": "cd frontend && yarn lint",
+    "web:test": "cd frontend && yarn test",
+    "web:e2e": "cd frontend && yarn e2e"
   }
 }

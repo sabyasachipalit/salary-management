@@ -30,13 +30,13 @@
 
 # Node workspace artifacts
 /node_modules
-/apps/*/node_modules
-/apps/*/.next
-/apps/*/out
-/apps/*/.turbo
-/apps/*/*.tsbuildinfo
-/apps/*/playwright-report
-/apps/*/test-results
+/frontend/node_modules
+/frontend/.next
+/frontend/out
+/frontend/.turbo
+/frontend/*.tsbuildinfo
+/frontend/playwright-report
+/frontend/test-results
 
 # Ignore key files for decrypting credentials and more.
 /config/*.key
@@ -45,5 +45,5 @@
 /spec/examples.txt
 
 # Frontend env overrides
-/apps/*/.env.local
+/frontend/.env.local
 
