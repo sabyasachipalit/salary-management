@@ -34,6 +34,7 @@
 /apps/*/.next
 /apps/*/out
 /apps/*/.turbo
+/apps/*/*.tsbuildinfo
 
 # Ignore key files for decrypting credentials and more.
 /config/*.key
