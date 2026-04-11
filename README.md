@@ -1,24 +1,65 @@
-# README
+# Salary Management Backend
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails 8 API for employee management and salary insights, designed for an HR manager workflow and sized for a seeded organization of 10,000 employees.
 
-Things you may want to cover:
+## Setup
 
-* Ruby version
+```bash
+bundle install
+bin/rails db:create db:migrate
+bin/rails db:seed
+bin/rails server
+```
 
-* System dependencies
+## Test
 
-* Configuration
+```bash
+bin/rails test
+```
 
-* Database creation
+## API endpoints
 
-* Database initialization
+### Employees
 
-* How to run the test suite
+- `GET /api/v1/employees`
+- `POST /api/v1/employees`
+- `GET /api/v1/employees/:id`
+- `PATCH /api/v1/employees/:id`
+- `DELETE /api/v1/employees/:id`
 
-* Services (job queues, cache servers, search engines, etc.)
+Supported list filters:
 
-* Deployment instructions
+- `query`
+- `country_code`
+- `job_title`
+- `department`
+- `employment_status`
+- `page`
+- `per_page`
 
-* ...
+### Insights
+
+- `GET /api/v1/salary_insights?country_code=IN`
+- `GET /api/v1/salary_insights?country_code=IN&job_title=Software%20Engineer`
+
+The response includes:
+
+- country salary minimum, maximum, average, median, and total payroll
+- average salary for the selected job title in the selected country
+- headcount by employment status
+- department payroll breakdown
+- top job titles by headcount
+
+### Reference data
+
+- `GET /api/v1/reference_data/countries`
+
+## Seed data
+
+- Generates 10,000 employees deterministically from [db/seeds/first_names.txt](db/seeds/first_names.txt) and [db/seeds/last_names.txt](db/seeds/last_names.txt)
+- Uses batched `insert_all!` for speed
+- Clears and rebuilds employee data on each seed run so engineers can rerun it safely
+
+## Notes
+
+- Architecture and trade-off notes are documented in [docs/backend-notes.md](docs/backend-notes.md)
