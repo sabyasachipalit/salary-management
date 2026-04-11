@@ -9,6 +9,7 @@
     "web:dev": "yarn workspace salary-management-web dev",
     "web:build": "yarn workspace salary-management-web build",
     "web:start": "yarn workspace salary-management-web start",
-    "web:lint": "yarn workspace salary-management-web lint"
+    "web:lint": "yarn workspace salary-management-web lint",
+    "web:test": "yarn workspace salary-management-web test"
   }
 }
