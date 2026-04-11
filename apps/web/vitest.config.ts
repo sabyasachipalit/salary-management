@@ -3,7 +3,8 @@ import path from "node:path";
 
 export default defineConfig({
   test: {
-    environment: "node"
+    environment: "node",
+    exclude: ["tests/**"]
   },
   resolve: {
     alias: {
