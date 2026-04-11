@@ -40,6 +40,14 @@
 # Ignore development files
 /.devcontainer
 
+# Ignore local Node artifacts
+/node_modules
+/frontend/node_modules
+/frontend/.next
+/frontend/test-results
+/frontend/playwright-report
+/frontend/.env.local
+
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
