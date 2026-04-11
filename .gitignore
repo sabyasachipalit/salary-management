@@ -28,6 +28,19 @@
 !/tmp/storage/
 !/tmp/storage/.keep
 
+# Node workspace artifacts
+/node_modules
+/apps/*/node_modules
+/apps/*/.next
+/apps/*/out
+/apps/*/.turbo
+
 # Ignore key files for decrypting credentials and more.
 /config/*.key
+
+# RSpec runtime artifacts
+/spec/examples.txt
+
+# Frontend env overrides
+/apps/*/.env.local
 

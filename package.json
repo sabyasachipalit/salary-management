@@ -1,0 +1,14 @@
+{
+  "name": "salary-management-monorepo",
+  "private": true,
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "web:dev": "yarn workspace salary-management-web dev",
+    "web:build": "yarn workspace salary-management-web build",
+    "web:start": "yarn workspace salary-management-web start",
+    "web:lint": "yarn workspace salary-management-web lint"
+  }
+}
