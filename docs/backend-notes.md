@@ -37,6 +37,7 @@
 - Pagination is included on the employee listing because the target data set is too large for unbounded responses.
 - Salary insights are computed in SQL so the UI receives ready-to-render metrics and the API avoids pulling large record sets into Ruby.
 - Seeding uses `insert_all!` in batches of 1,000 for speed and deterministic testability.
+- Employee management queries are backed by focused indexes on country plus job title, status, department, and recency to keep common HR dashboard filters efficient at the 10,000-row target size.
 - CORS is enabled for `http://localhost:3000` by default so the Next.js app can call the Rails API in local development.
 
 ## AI usage notes
