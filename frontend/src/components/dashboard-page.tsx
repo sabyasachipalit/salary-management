@@ -43,6 +43,14 @@ const DEFAULT_FILTERS: EmployeeFilters = {
   per_page: 12
 };
 
+type FilterDrafts = Pick<EmployeeFilters, "query" | "job_title" | "department">;
+
+const DEFAULT_FILTER_DRAFTS: FilterDrafts = {
+  query: DEFAULT_FILTERS.query,
+  job_title: DEFAULT_FILTERS.job_title,
+  department: DEFAULT_FILTERS.department
+};
+
 const EMPLOYMENT_OPTIONS = [
   { value: "active", label: "Active" },
   { value: "on_leave", label: "On Leave" },
@@ -63,6 +71,7 @@ type EmployeeFormValues = {
 export function DashboardPage() {
   const [countries, setCountries] = useState<Country[]>([]);
   const [filters, setFilters] = useState<EmployeeFilters>(DEFAULT_FILTERS);
+  const [filterDrafts, setFilterDrafts] = useState<FilterDrafts>(DEFAULT_FILTER_DRAFTS);
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [meta, setMeta] = useState({ page: 1, per_page: 12, total_count: 0, total_pages: 0 });
   const [insights, setInsights] = useState<SalaryInsights | null>(null);
@@ -97,6 +106,32 @@ export function DashboardPage() {
     () => countries.find((country) => country.code === filters.country_code) ?? countries[0],
     [countries, filters.country_code]
   );
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setFilters((current) => {
+        if (
+          current.query === filterDrafts.query &&
+          current.job_title === filterDrafts.job_title &&
+          current.department === filterDrafts.department
+        ) {
+          return current;
+        }
+
+        return {
+          ...current,
+          query: filterDrafts.query,
+          job_title: filterDrafts.job_title,
+          department: filterDrafts.department,
+          page: 1
+        };
+      });
+    }, 250);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [filterDrafts]);
 
   useEffect(() => {
     async function loadInitialData() {
@@ -327,32 +362,47 @@ export function DashboardPage() {
               <TextInput
                 label="Search"
                 placeholder="Name, email, or code"
-                value={filters.query}
-                onChange={(event) => setFilters((current) => ({ ...current, query: event.currentTarget.value, page: 1 }))}
+                value={filterDrafts.query}
+                onChange={(event) => {
+                  const query = event.currentTarget.value;
+                  setFilterDrafts((current) => ({ ...current, query }));
+                }}
               />
               <NativeSelect
                 label="Country"
                 data={countries.map((country) => ({ value: country.code, label: country.name }))}
                 value={filters.country_code}
-                onChange={(event) => setFilters((current) => ({ ...current, country_code: event.currentTarget.value, page: 1 }))}
+                onChange={(event) => {
+                  const countryCode = event.currentTarget.value;
+                  setFilters((current) => ({ ...current, country_code: countryCode, page: 1 }));
+                }}
               />
               <TextInput
                 label="Job title"
                 placeholder="Filter by role"
-                value={filters.job_title}
-                onChange={(event) => setFilters((current) => ({ ...current, job_title: event.currentTarget.value, page: 1 }))}
+                value={filterDrafts.job_title}
+                onChange={(event) => {
+                  const jobTitle = event.currentTarget.value;
+                  setFilterDrafts((current) => ({ ...current, job_title: jobTitle }));
+                }}
               />
               <TextInput
                 label="Department"
                 placeholder="Filter by team"
-                value={filters.department}
-                onChange={(event) => setFilters((current) => ({ ...current, department: event.currentTarget.value, page: 1 }))}
+                value={filterDrafts.department}
+                onChange={(event) => {
+                  const department = event.currentTarget.value;
+                  setFilterDrafts((current) => ({ ...current, department }));
+                }}
               />
               <NativeSelect
                 label="Status"
                 data={[{ value: "", label: "All statuses" }, ...EMPLOYMENT_OPTIONS]}
                 value={filters.employment_status}
-                onChange={(event) => setFilters((current) => ({ ...current, employment_status: event.currentTarget.value, page: 1 }))}
+                onChange={(event) => {
+                  const employmentStatus = event.currentTarget.value;
+                  setFilters((current) => ({ ...current, employment_status: employmentStatus, page: 1 }));
+                }}
               />
             </div>
 
