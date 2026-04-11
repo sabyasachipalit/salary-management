@@ -1,21 +1,43 @@
-# Salary Management Backend
+# Salary Management Monorepo
 
-Rails 8 API for employee management and salary insights, designed for an HR manager workflow and sized for a seeded organization of 10,000 employees.
+Monorepo with a Rails 8 API backend and a Next.js frontend for HR managers handling employee records and salary analysis across a 10,000-person organization.
 
 ## Setup
 
 ```bash
 bundle install
+yarn install
 bin/rails db:create db:migrate
 bin/rails db:seed
-bin/rails server
+```
+
+## Run
+
+Backend API on port 3001:
+
+```bash
+bin/rails server -p 3001
+```
+
+Frontend app on port 3000:
+
+```bash
+cp apps/web/.env.example apps/web/.env.local
+yarn web:dev
 ```
 
 ## Test
 
 ```bash
-bin/rails test
+bundle exec rspec
+yarn web:lint
 ```
+
+## Monorepo layout
+
+- `app`, `config`, `db`, `lib`, `spec`: Rails API backend
+- `apps/web`: Next.js frontend app
+- `docs`: design and architecture notes
 
 ## API endpoints
 
@@ -59,6 +81,12 @@ The response includes:
 - Generates 10,000 employees deterministically from [db/seeds/first_names.txt](db/seeds/first_names.txt) and [db/seeds/last_names.txt](db/seeds/last_names.txt)
 - Uses batched `insert_all!` for speed
 - Clears and rebuilds employee data on each seed run so engineers can rerun it safely
+
+## Frontend
+
+- Built with Next.js 14 and Mantine in [apps/web](apps/web)
+- Uses `NEXT_PUBLIC_API_BASE_URL` to connect to the Rails API
+- Supports employee create, list, update, delete, filtering, and salary insights from the same dashboard
 
 ## Notes
 
