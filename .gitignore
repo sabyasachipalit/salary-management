@@ -43,6 +43,7 @@
 
 # RSpec runtime artifacts
 /spec/examples.txt
+/coverage
 
 # Frontend env overrides
 /frontend/.env.local

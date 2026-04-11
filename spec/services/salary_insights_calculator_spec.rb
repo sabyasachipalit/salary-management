@@ -37,5 +37,20 @@ RSpec.describe SalaryInsightsCalculator, type: :service do
       expect(result[:department_breakdown]).to eq([])
       expect(result[:top_job_titles]).to eq([])
     end
+
+    it "returns a nil job title summary when no job title filter is provided" do
+      create(:employee, full_name: "Ada Lovelace", email: "ada@example.com", country_code: "IN", job_title: "Engineer", department: "Engineering", annual_salary: 100_000)
+
+      result = described_class.new(country_code: "IN").call
+
+      expect(result.dig(:filters, :job_title)).to be_nil
+      expect(result[:job_title_summary]).to be_nil
+    end
+
+    it "returns an empty relation for the private job title scope when no job title is provided" do
+      calculator = described_class.new(country_code: "IN")
+
+      expect(calculator.send(:job_title_scope)).to eq(Employee.none)
+    end
   end
 end

@@ -1,0 +1,791 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Salary Management API",
+    "version": "v1",
+    "description": "Backend APIs for employee management, salary insights, and reference data."
+  },
+  "servers": [
+    {
+      "url": "http://{defaultHost}",
+      "variables": {
+        "defaultHost": {
+          "default": "localhost:3001"
+        }
+      }
+    }
+  ],
+  "components": {
+    "schemas": {
+      "country": {
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "currency_code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "US"
+          },
+          "name": {
+            "type": "string",
+            "example": "United States"
+          },
+          "currency_code": {
+            "type": "string",
+            "example": "USD"
+          }
+        }
+      },
+      "employee": {
+        "type": "object",
+        "required": [
+          "id",
+          "employee_code",
+          "full_name",
+          "email",
+          "job_title",
+          "department",
+          "country_code",
+          "country_name",
+          "currency_code",
+          "annual_salary",
+          "employment_status",
+          "hired_on",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 101
+          },
+          "employee_code": {
+            "type": "string",
+            "example": "EMP-AB12CD34"
+          },
+          "full_name": {
+            "type": "string",
+            "example": "Leslie Knope"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "leslie.knope@example.com"
+          },
+          "job_title": {
+            "type": "string",
+            "example": "HR Manager"
+          },
+          "department": {
+            "type": "string",
+            "example": "People Operations"
+          },
+          "country_code": {
+            "type": "string",
+            "example": "US"
+          },
+          "country_name": {
+            "type": "string",
+            "example": "United States"
+          },
+          "currency_code": {
+            "type": "string",
+            "example": "USD"
+          },
+          "annual_salary": {
+            "type": "string",
+            "example": "95000.0"
+          },
+          "employment_status": {
+            "type": "string",
+            "example": "active",
+            "enum": [
+              "active",
+              "on_leave",
+              "terminated"
+            ]
+          },
+          "hired_on": {
+            "type": "string",
+            "format": "date",
+            "example": "2023-06-01"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date_time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date_time"
+          }
+        }
+      },
+      "employee_payload": {
+        "type": "object",
+        "required": [
+          "full_name",
+          "email",
+          "job_title",
+          "department",
+          "country_code",
+          "annual_salary",
+          "hired_on"
+        ],
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "example": "Leslie Knope"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "leslie.knope@example.com"
+          },
+          "job_title": {
+            "type": "string",
+            "example": "HR Manager"
+          },
+          "department": {
+            "type": "string",
+            "example": "People Operations"
+          },
+          "country_code": {
+            "type": "string",
+            "example": "US"
+          },
+          "annual_salary": {
+            "type": "number",
+            "format": "float",
+            "example": 95000.0
+          },
+          "employment_status": {
+            "type": "string",
+            "example": "active",
+            "enum": [
+              "active",
+              "on_leave",
+              "terminated"
+            ]
+          },
+          "hired_on": {
+            "type": "string",
+            "format": "date",
+            "example": "2023-06-01"
+          }
+        }
+      },
+      "employee_list_response": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/employee"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "required": [
+              "page",
+              "per_page",
+              "total_count",
+              "total_pages"
+            ],
+            "properties": {
+              "page": {
+                "type": "integer",
+                "example": 1
+              },
+              "per_page": {
+                "type": "integer",
+                "example": 25
+              },
+              "total_count": {
+                "type": "integer",
+                "example": 1
+              },
+              "total_pages": {
+                "type": "integer",
+                "example": 1
+              }
+            }
+          }
+        }
+      },
+      "employee_response": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/employee"
+          }
+        }
+      },
+      "countries_response": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/country"
+            }
+          }
+        }
+      },
+      "salary_summary": {
+        "type": "object",
+        "required": [
+          "employee_count",
+          "minimum_salary",
+          "maximum_salary",
+          "average_salary",
+          "median_salary",
+          "total_payroll"
+        ],
+        "properties": {
+          "employee_count": {
+            "type": "integer",
+            "example": 3
+          },
+          "minimum_salary": {
+            "type": "number",
+            "format": "float",
+            "nullable": true,
+            "example": 80000.0
+          },
+          "maximum_salary": {
+            "type": "number",
+            "format": "float",
+            "nullable": true,
+            "example": 120000.0
+          },
+          "average_salary": {
+            "type": "number",
+            "format": "float",
+            "nullable": true,
+            "example": 96666.67
+          },
+          "median_salary": {
+            "type": "number",
+            "format": "float",
+            "nullable": true,
+            "example": 90000.0
+          },
+          "total_payroll": {
+            "type": "number",
+            "format": "float",
+            "nullable": true,
+            "example": 290000.0
+          }
+        }
+      },
+      "salary_insights_response": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "country",
+              "filters",
+              "summary",
+              "headcount_by_status",
+              "department_breakdown",
+              "top_job_titles"
+            ],
+            "properties": {
+              "country": {
+                "$ref": "#/components/schemas/country"
+              },
+              "filters": {
+                "type": "object",
+                "required": [
+                  "job_title"
+                ],
+                "properties": {
+                  "job_title": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "HR Manager"
+                  }
+                }
+              },
+              "summary": {
+                "$ref": "#/components/schemas/salary_summary"
+              },
+              "job_title_summary": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/salary_summary"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "job_title"
+                    ],
+                    "properties": {
+                      "job_title": {
+                        "type": "string",
+                        "example": "HR Manager"
+                      }
+                    }
+                  }
+                ],
+                "nullable": true
+              },
+              "headcount_by_status": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "employment_status",
+                    "employee_count"
+                  ],
+                  "properties": {
+                    "employment_status": {
+                      "type": "string",
+                      "example": "active"
+                    },
+                    "employee_count": {
+                      "type": "integer",
+                      "example": 2
+                    }
+                  }
+                }
+              },
+              "department_breakdown": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "department",
+                    "employee_count",
+                    "average_salary",
+                    "total_payroll"
+                  ],
+                  "properties": {
+                    "department": {
+                      "type": "string",
+                      "example": "People Operations"
+                    },
+                    "employee_count": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "average_salary": {
+                      "type": "number",
+                      "format": "float",
+                      "nullable": true,
+                      "example": 100000.0
+                    },
+                    "total_payroll": {
+                      "type": "number",
+                      "format": "float",
+                      "nullable": true,
+                      "example": 200000.0
+                    }
+                  }
+                }
+              },
+              "top_job_titles": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "job_title",
+                    "employee_count",
+                    "average_salary"
+                  ],
+                  "properties": {
+                    "job_title": {
+                      "type": "string",
+                      "example": "HR Manager"
+                    },
+                    "employee_count": {
+                      "type": "integer",
+                      "example": 2
+                    },
+                    "average_salary": {
+                      "type": "number",
+                      "format": "float",
+                      "nullable": true,
+                      "example": 100000.0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "validation_error_response": {
+        "type": "object",
+        "required": [
+          "error",
+          "messages"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "validation_failed"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "Country code is not supported"
+            ]
+          }
+        }
+      },
+      "not_found_response": {
+        "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "not_found"
+          },
+          "message": {
+            "type": "string",
+            "example": "The requested resource could not be found."
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/employees": {
+      "get": {
+        "summary": "List employees",
+        "tags": [
+          "Employees"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Search by full name, email, or employee code"
+          },
+          {
+            "name": "country_code",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Two-letter country code filter"
+          },
+          {
+            "name": "job_title",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "department",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "employment_status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "active",
+                "on_leave",
+                "terminated"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "employees listed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/employee_list_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create employee",
+        "tags": [
+          "Employees"
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "employee created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/employee_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/validation_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "employee"
+                ],
+                "properties": {
+                  "employee": {
+                    "$ref": "#/components/schemas/employee_payload"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/employees/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "schema": {
+            "type": "integer"
+          },
+          "description": "Employee id",
+          "required": true
+        }
+      ],
+      "get": {
+        "summary": "Show employee",
+        "tags": [
+          "Employees"
+        ],
+        "responses": {
+          "200": {
+            "description": "employee found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/employee_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "employee missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/not_found_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update employee",
+        "tags": [
+          "Employees"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "employee updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/employee_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/validation_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "employee"
+                ],
+                "properties": {
+                  "employee": {
+                    "type": "object",
+                    "properties": {
+                      "department": {
+                        "type": "string",
+                        "example": "Human Resources"
+                      },
+                      "annual_salary": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 98500.0
+                      },
+                      "employment_status": {
+                        "type": "string",
+                        "enum": [
+                          "active",
+                          "on_leave",
+                          "terminated"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete employee",
+        "tags": [
+          "Employees"
+        ],
+        "responses": {
+          "204": {
+            "description": "employee deleted"
+          }
+        }
+      }
+    },
+    "/api/v1/reference_data/countries": {
+      "get": {
+        "summary": "List supported countries",
+        "tags": [
+          "Reference Data"
+        ],
+        "responses": {
+          "200": {
+            "description": "countries listed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/countries_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/salary_insights": {
+      "get": {
+        "summary": "Get salary insights",
+        "tags": [
+          "Salary Insights"
+        ],
+        "parameters": [
+          {
+            "name": "country_code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Two-letter country code"
+          },
+          {
+            "name": "job_title",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional job title filter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "salary insights returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/salary_insights_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "unsupported country code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/validation_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

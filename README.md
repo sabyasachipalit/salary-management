@@ -120,6 +120,12 @@ The response includes:
 
 - `GET /api/v1/reference_data/countries`
 
+## API documentation
+
+- Swagger UI is available at `http://localhost:3001/api-docs`
+- Generated OpenAPI spec lives at `swagger/v1/openapi.json`
+- Regenerate the spec with `bundle exec rake rswag:specs:swaggerize`
+
 ## Seed data
 
 - Generates 10,000 employees deterministically from [db/seeds/first_names.txt](db/seeds/first_names.txt) and [db/seeds/last_names.txt](db/seeds/last_names.txt)

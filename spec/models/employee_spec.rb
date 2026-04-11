@@ -25,6 +25,45 @@ RSpec.describe Employee, type: :model do
       expect(employee).not_to be_valid
       expect(employee.errors[:country_code]).to include("is not included in the list")
     end
+
+    it "preserves an existing employee code when provided" do
+      employee = build(:employee, employee_code: "EMP-CUSTOM1")
+
+      employee.valid?
+
+      expect(employee.employee_code).to eq("EMP-CUSTOM1")
+    end
+
+    it "skips employee code generation when a code is already present" do
+      employee = build(:employee, employee_code: "EMP-CUSTOM1")
+
+      expect(SecureRandom).not_to receive(:alphanumeric)
+
+      employee.send(:assign_employee_code)
+
+      expect(employee.employee_code).to eq("EMP-CUSTOM1")
+    end
+
+    it "retries employee code generation when a generated code collides" do
+      create(:employee, employee_code: "EMP-DUPLICATE")
+      employee = build(:employee, employee_code: nil)
+
+      allow(SecureRandom).to receive(:alphanumeric).and_return("duplicate", "freshcode")
+
+      employee.send(:assign_employee_code)
+
+      expect(employee.employee_code).to eq("EMP-FRESHCODE")
+    end
+
+    it "serializes API attributes with derived country metadata" do
+      employee = create(:employee, country_code: "US", annual_salary: 120_000)
+
+      expect(employee.as_api_response).to include(
+        "country_name" => "United States",
+        "currency_code" => "USD",
+        "annual_salary" => BigDecimal("120000.0")
+      )
+    end
   end
 
   describe ".filtered" do
@@ -35,6 +74,34 @@ RSpec.describe Employee, type: :model do
       filtered_employees = described_class.filtered(query: "grace", country_code: "us")
 
       expect(filtered_employees.pluck(:id)).to eq([matching_employee.id])
+    end
+
+    it "filters by job title, department, and employment status" do
+      matching_employee = create(
+        :employee,
+        job_title: "HR Manager",
+        department: "People Operations",
+        employment_status: "on_leave"
+      )
+      create(:employee, job_title: "HR Manager", department: "Finance", employment_status: "on_leave")
+      create(:employee, job_title: "Recruiter", department: "People Operations", employment_status: "active")
+
+      filtered_employees = described_class.filtered(
+        job_title: "HR Manager",
+        department: "People Operations",
+        employment_status: "on_leave"
+      )
+
+      expect(filtered_employees.pluck(:id)).to eq([matching_employee.id])
+    end
+
+    it "returns all employees when blank filters are passed" do
+      first_employee = create(:employee)
+      second_employee = create(:employee)
+
+      filtered_employees = described_class.filtered(query: "", job_title: nil, department: "")
+
+      expect(filtered_employees.pluck(:id)).to match_array([first_employee.id, second_employee.id])
     end
   end
 end
