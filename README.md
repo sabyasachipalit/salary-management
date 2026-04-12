@@ -23,7 +23,11 @@ Frontend app on port 3000:
 
 ```bash
 cp frontend/.env.example frontend/.env.local
+# from the repo root
 yarn web:dev
+
+# or from ./frontend
+yarn dev
 ```
 
 Containerized full stack:
@@ -55,18 +59,29 @@ Then open `http://localhost:3000` and walk through:
 Validation commands:
 
 ```bash
+# from the repo root
 bundle exec rspec
 yarn web:lint
 yarn web:test
+
+# or from ./frontend
+yarn lint
+yarn test
 ```
 
 ## Test
 
 ```bash
+# from the repo root
 bundle exec rspec
 yarn web:lint
 yarn web:test
 yarn web:e2e
+
+# or from ./frontend
+yarn lint
+yarn test
+yarn e2e
 ```
 
 Playwright one-time setup:
